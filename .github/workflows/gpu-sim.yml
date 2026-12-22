@@ -53,6 +53,8 @@ jobs:
           /tmp/venv/bin/pip install --verbose . --group test \
             --config-settings=cmake.define.CMAKE_CUDA_ARCHITECTURES=90-virtual
 
-      # -rs lists skipped tests; the GPU test must not be skipped.
+      # The GPU test skips without a device, so fail here instead.
       - name: Test
-        run: vgpu run /tmp/venv/bin/pytest -rs tests
+        run: |
+          vgpu run /tmp/venv/bin/python -c 'import cuda_example, sys; sys.exit(not cuda_example.cuda_available())'
+          vgpu run /tmp/venv/bin/pytest -rs tests
