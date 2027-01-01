@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up the simulated GPU and CUDA toolkit
-        uses: pantheongpu/setup-pantheonsim@ca87fe3143b29166822b923d6050945c5179408c # v0.1.5
+        uses: pantheongpu/setup-pantheonsim@deff5781e8adfd83dec98dd5242dcbc96a564773 # v0.1.10
         with:
           gpu: nvidia/h100
           cuda-toolkit: "13.0"
